@@ -5,9 +5,15 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "qf" },
-  callback = function(args)
+  callback = function()
     vim.opt_local.wrap = true
-    -- the global <CR> starts incremental selection, so restore the builtin jump to the entry
+  end,
+})
+
+-- the global <CR> starts incremental selection, so restore the builtin <CR> in list buffers
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "qf", "nvim-undotree" },
+  callback = function(args)
     vim.keymap.set("n", "<CR>", "<CR>", { buf = args.buf })
   end,
 })
