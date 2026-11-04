@@ -1,10 +1,47 @@
 local M = {}
 
--- Folding aesthetic
-function _G.myfolds()
-  local line = vim.fn.getline(vim.v.foldstart)
-  local line_count = vim.v.foldend - vim.v.foldstart + 1
-  return line .. " ·········· " .. line_count .. " lines "
+-- Fold text: the first folded line with its treesitter highlighting, followed by
+-- the number of folded lines. Returns a list of { text, hl_group } chunks, as
+-- described in `:h fold-foldtext`.
+function M.foldtext()
+  local row = vim.v.foldstart - 1
+  local line = vim.api.nvim_buf_get_lines(0, row, row + 1, false)[1] or ""
+  local count = { ("  ⋯ %d lines"):format(vim.v.foldend - vim.v.foldstart + 1), "Comment" }
+
+  -- highlight group for every byte of the line, later captures win
+  local hl = {}
+  local ok, parser = pcall(vim.treesitter.get_parser, 0)
+  local query = ok and parser and vim.treesitter.query.get(parser:lang(), "highlights")
+  if query then
+    local tree = parser:parse({ row, row + 1 })[1]
+    for id, node in query:iter_captures(tree:root(), 0, row, row + 1) do
+      local name = query.captures[id]
+      if not name:find("^_") and name ~= "spell" and name ~= "nospell" then
+        local sr, sc, er, ec = node:range()
+        local from = sr < row and 0 or sc
+        local to = er > row and #line or ec
+        for col = from + 1, to do
+          hl[col] = "@" .. name
+        end
+      end
+    end
+  end
+
+  -- join runs of bytes with the same highlight into chunks, expanding tabs
+  local chunks = {}
+  local tab = string.rep(" ", vim.bo.tabstop)
+  for col = 1, #line do
+    local char = line:sub(col, col)
+    char = char == "\t" and tab or char
+    local last = chunks[#chunks]
+    if last and last[2] == hl[col] then
+      last[1] = last[1] .. char
+    else
+      chunks[#chunks + 1] = { char, hl[col] }
+    end
+  end
+  chunks[#chunks + 1] = count
+  return chunks
 end
 
 -- Is the location list of the current window open?

@@ -19,9 +19,9 @@ o.completeopt =
 }                                 -- insert mode
 o.conceallevel = 3                -- {0,1,2,3} Determine how text with "conceal" is shown
 o.expandtab = true                -- <true | false> convert tabs to spaces?
-o.fillchars = { fold = "·" }      -- see `:h 'fillchars'`
+o.fillchars = { fold = " " }      -- see `:h 'fillchars'`
 o.foldenable = false              -- <true|false> all folds closed on buffer open? (zi to toggle)
-o.foldtext = "v:lua.myfolds()"    -- custom fold function (see _G.myfolds)
+o.foldtext = "v:lua.require'funs'.foldtext()" -- highlighted fold text with a line count (see funs.lua)
 o.history = 500                   -- <number> a history of ":" and search commands (max 10000)
 o.incsearch = true                -- <boolean> jump to the first search pattern as it's typed?
 o.laststatus = 3                  -- {0,1,2,3} should the last window will have a status line? See `:h laststatus`
