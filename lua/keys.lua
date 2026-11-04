@@ -53,6 +53,32 @@ M.non_plugin_maps = {
   -- stylua: ignore end
 }
 
+-- Descriptions for the builtin fold commands under z. The which-key popup lists
+-- them in this order, so the open, close and toggle commands sit together.
+M.fold_maps = {
+  -- stylua: ignore start
+  { "za", desc = "Toggle fold" },
+  { "zA", desc = "Toggle fold recursively" },
+  { "zi", desc = "Toggle folding on/off" },
+  { "zo", desc = "Open fold" },
+  { "zO", desc = "Open fold recursively" },
+  { "zv", desc = "Open folds to show cursor line" },
+  { "zr", desc = "Open one more level everywhere" },
+  { "zR", desc = "Open all folds" },
+  { "zc", desc = "Close fold" },
+  { "zC", desc = "Close fold recursively" },
+  { "zm", desc = "Close one more level everywhere" },
+  { "zM", desc = "Close all folds" },
+  { "zx", desc = "Reset folds and show cursor line" },
+  { "zj", desc = "Move to start of next fold" },
+  { "zk", desc = "Move to end of previous fold" },
+  { "zf", desc = "Create fold (manual/marker)" },
+  { "zd", desc = "Delete fold (manual/marker)" },
+  { "zD", desc = "Delete folds recursively (manual/marker)" },
+  { "zE", desc = "Delete all folds (manual/marker)" },
+  -- stylua: ignore end
+}
+
 -- Do not remove - it ensures custom snippet jump binds hold
 pcall(vim.keymap.del, { "i", "s" }, "<Tab>")
 pcall(vim.keymap.del, { "i", "s" }, "<S-Tab>")

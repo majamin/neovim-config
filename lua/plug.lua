@@ -78,14 +78,27 @@ return {
     event = "VeryLazy",
     config = function()
       local wk = require("which-key")
+      local fold_maps = require("keys").fold_maps
+
+      -- rank fold commands by their position in fold_maps, everything else after
+      local fold_rank = {}
+      for i, map in ipairs(fold_maps) do
+        fold_rank[map[1]] = i
+      end
+      local function by_fold_rank(item)
+        return fold_rank[item.keys] or 1000
+      end
+
       wk.setup({
         preset = "helix",
+        sort = { "local", "order", by_fold_rank, "group", "alphanum", "mod" },
         -- wait before showing the popup, except for the git maps under gh
         delay = function(ctx)
           return vim.startswith(ctx.keys, "gh") and 0 or 1400
         end,
       })
       wk.add(non_plugin_maps)
+      wk.add(fold_maps)
     end,
   },
   { --- https://github.com/folke/lazydev.nvim
