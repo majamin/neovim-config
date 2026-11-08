@@ -1,10 +1,4 @@
--- Save a buffer a few seconds after typing stops, in insert mode as well.
--- Used by braindump.lua (SUPER+SHIFT+D) and tasks.lua (SUPER+SHIFT+T).
---
---   require("delayed_save").setup(buf, save, 3000)
---
--- save is the function that writes the buffer; every change restarts the
--- countdown, so it runs once the typing has paused for that many milliseconds.
+-- Run save after ms of no typing
 
 local M = {}
 

@@ -1,14 +1,11 @@
 local M = {}
 
--- Fold text: the first folded line with its treesitter highlighting, followed by
--- the number of folded lines. Returns a list of { text, hl_group } chunks, as
--- described in `:h fold-foldtext`.
+-- Fold text with treesitter highlighting and a line count
 function M.foldtext()
   local row = vim.v.foldstart - 1
   local line = vim.api.nvim_buf_get_lines(0, row, row + 1, false)[1] or ""
   local count = { ("  ⋯ %d lines"):format(vim.v.foldend - vim.v.foldstart + 1), "Comment" }
 
-  -- highlight group for every byte of the line, later captures win
   local hl = {}
   local ok, parser = pcall(vim.treesitter.get_parser, 0)
   local query = ok and parser and vim.treesitter.query.get(parser:lang(), "highlights")
@@ -27,7 +24,6 @@ function M.foldtext()
     end
   end
 
-  -- join runs of bytes with the same highlight into chunks, expanding tabs
   local chunks = {}
   local tab = string.rep(" ", vim.bo.tabstop)
   for col = 1, #line do
@@ -49,8 +45,7 @@ function M.loclist_is_open()
   return vim.fn.getloclist(0, { winid = 0 }).winid ~= 0
 end
 
--- Save and run ~/.local/bin/compiler on the current file in the background.
--- Errors go to the quickfix list so :cnext jumps through them.
+-- Compile the current file, errors to quickfix
 function M.compile()
   vim.cmd("silent write")
   local file = vim.api.nvim_buf_get_name(0)
@@ -70,11 +65,9 @@ function M.compile()
   end)
 end
 
--- One entr watcher per file, so <leader>cw toggles it on and off.
 local watchers = {}
 
--- Recompile the current file whenever it, or any file of the same type in the
--- project, changes. Watching the siblings catches edits to imported files.
+-- Recompile on changes to files of the same type
 function M.compile_watch()
   local file = vim.api.nvim_buf_get_name(0)
   if watchers[file] then
@@ -97,7 +90,6 @@ function M.compile_watch()
       vim.schedule(function() vim.notify(vim.trim(data), vim.log.levels.WARN) end)
     end
   end
-  -- -n because entr has no terminal here
   watchers[file] = vim.system({ "entr", "-n", "compiler", file }, {
     stdin = table.concat(deps, "\n") .. "\n",
     stderr = report,

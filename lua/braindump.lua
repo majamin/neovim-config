@@ -1,6 +1,4 @@
--- Brain dump session, started by ~/.local/bin/brain-dump. Opens the note in
--- Zen Mode, saves it as you type, and makes :q save and quit Neovim instead of
--- only closing the Zen window. A note left empty is not kept.
+-- Brain dump session for ~/.local/bin/brain-dump
 
 local buf = vim.api.nvim_get_current_buf()
 local file = vim.api.nvim_buf_get_name(buf)
@@ -24,7 +22,6 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "FocusLost", "VimLeavePre" }, {
   callback = save,
 })
 
--- and 3 seconds after typing stops
 require("delayed_save").setup(buf, save, 3000)
 
 require("zen-mode").open({

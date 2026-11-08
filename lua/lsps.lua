@@ -1,4 +1,4 @@
--- Remove Neovim's default LSP maps that the gl maps below replace (grx, codelens run, stays)
+-- Remove default LSP maps replaced by the gl maps
 for _, lhs in ipairs({ "grn", "grr", "gri", "grt", "gO" }) do
   pcall(vim.keymap.del, "n", lhs)
 end
@@ -95,7 +95,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- Toggle inlay hints
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, buf) then
-      -- Hide hints while typing and show them again after vim.g.inlay_hint_delay ms
       if vim.b[buf].inlay_hint_on == nil then
         vim.b[buf].inlay_hint_on = vim.lsp.inlay_hint.is_enabled({ bufnr = buf })
       end

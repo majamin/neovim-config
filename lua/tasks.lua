@@ -1,7 +1,4 @@
--- Tasks session, started by ~/.local/bin/tasks-open (SUPER+SHIFT+T). Opens
--- ~/tasks.md in Zen Mode, saves it as you type, and makes :q save and quit
--- Neovim instead of only closing the Zen window. Enter on a task line ticks
--- or unticks its box. tasks-open syncs with Google Tasks after Neovim exits.
+-- Tasks session for ~/.local/bin/tasks-open
 
 local buf = vim.api.nvim_get_current_buf()
 
@@ -15,7 +12,6 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "FocusLost", "VimLeavePre" }, {
   callback = save,
 })
 
--- and 3 seconds after typing stops
 require("delayed_save").setup(buf, save, 3000)
 
 vim.keymap.set("n", "<CR>", function()

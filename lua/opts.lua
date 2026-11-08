@@ -34,7 +34,7 @@ o.scrolloff = 3                   -- <number> minimum number of screen lines to 
 o.shell="/bin/zsh"                -- <string> path to shell command for !
 o.shellcmdflag="-ic"              -- <string> arguments to shell command (useful to load environments)
 o.shiftwidth = 2                  -- <number> the number of spaces inserted for each indentation
-o.shortmess = o.shortmess + "c"   -- hide completion menu messages ("match 1 of 2", "Pattern not found")
+o.shortmess = o.shortmess + "c"   -- hide completion menu messages
 o.showmode = false                -- <boolean> show the mode? (redundant if mode is built into the statusline)
 o.sidescrolloff = 5               -- <number> the minimal number of columns to scroll horizontally
 o.signcolumn = "yes"              -- <string> in {auto, no, yes, 1-9} - "yes" prevents gutter opening and closing spastically
@@ -46,7 +46,7 @@ o.tabstop = 2                     -- <number> default: 8 - how many columns does
 o.timeoutlen = 400                -- <number> time to wait for a mapped sequence to complete (in milliseconds)
 o.ttimeoutlen = 0                 -- <number> time in milliseconds to wait for a key code sequence to complete
 o.undofile = true                 -- <boolean> enable/disable undo file creation?
-o.updatetime = 250                -- <number> milliseconds of no typing before the swap file is written and CursorHold fires (LSP word highlight)
+o.updatetime = 250
 o.wildignorecase = true           -- <boolean> ignore setcase when completing file names and directories?
 o.winborder = "single"
 o.wrap = false                    -- <boolean> wrap lines at the screen edge?
@@ -74,7 +74,7 @@ vim.diagnostic.config({
     },
   },
   underline = true,
-  virtual_text = false, -- tiny-inline-diagnostic.nvim draws the messages
+  virtual_text = false,
   float = {
     source = "if_many",
     header = "",
@@ -82,7 +82,6 @@ vim.diagnostic.config({
     suffix = "",
   },
   -- jump = {
-  --   -- ]d and [d skip warnings, info and hints
   --   severity = vim.diagnostic.severity.ERROR,
   -- },
 })

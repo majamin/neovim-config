@@ -10,7 +10,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- the global <CR> starts incremental selection, so restore the builtin <CR> in list buffers
+-- builtin <CR> in list buffers
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "qf", "nvim-undotree" },
   callback = function(args)
