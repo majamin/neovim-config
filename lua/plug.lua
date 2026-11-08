@@ -76,6 +76,8 @@ return {
     priority = 1000,
     opts = {
       preset = "modern",
+      -- the arrow takes this background; "None" leaves it on the editor background
+      hi = { background = "None" },
       options = {
         overflow = { mode = "wrap" },
         show_diags_only_under_cursor = true,
