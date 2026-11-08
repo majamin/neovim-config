@@ -40,6 +40,20 @@ return {
       sources = {
         default = { "lazydev", "lsp", "path", "snippets", "buffer" },
         providers = {
+          lsp = {
+            async = true,
+            override = {
+              -- filter rust-analyzer results locally after 3 characters
+              get_completions = function(self, context, callback)
+                return self:get_completions(context, function(response)
+                  if response and vim.bo.filetype == "rust" and context.bounds.length >= 3 then
+                    response.is_incomplete_forward = false
+                  end
+                  callback(response)
+                end)
+              end,
+            },
+          },
           lazydev = {
             name = "LazyDev",
             module = "lazydev.integrations.blink",
