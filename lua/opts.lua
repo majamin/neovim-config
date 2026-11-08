@@ -47,6 +47,7 @@ o.timeoutlen = 400                -- <number> time to wait for a mapped sequence
 o.ttimeoutlen = 0                 -- <number> time in milliseconds to wait for a key code sequence to complete
 o.undofile = true                 -- <boolean> enable/disable undo file creation?
 o.updatetime = 250
+o.viewoptions = { "folds", "cursor" }
 o.wildignorecase = true           -- <boolean> ignore setcase when completing file names and directories?
 o.winborder = "single"
 o.wrap = false                    -- <boolean> wrap lines at the screen edge?
