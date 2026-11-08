@@ -38,7 +38,7 @@ image:screenshot.png[]
 | Binding
 | Description
 
-| kbd:[+\+]
+| kbd:[Space]
 | Leader key
 
 | kbd:[-]
@@ -53,8 +53,8 @@ image:screenshot.png[]
 | kbd:[F4]
 | Toggle spelling
 
-| kbd:[Space]
-| Incrementally select using Treesitter (if your lang supports it)
+| kbd:[Enter]
+| Incrementally select using Treesitter (kbd:[Backspace] shrinks)
 
 | kbd:[TAB]
 | Open next buffer
@@ -62,20 +62,20 @@ image:screenshot.png[]
 | kbd:[Shift + TAB]
 | Open previous buffer
 
-| kbd:[\ + f]
+| kbd:[Space + f]
 | Fuzzy find files
 
-| kbd:[\ + g]
+| kbd:[Space + g]
 | Fuzzy find text in files
 
-| kbd:[+\+=]
+| kbd:[Space + =]
 | Format buffer - uses LSP or `conform` see `lua/opts.lua` to define formatters
 
-| kbd:[\ + k]
+| kbd:[Space + k]
 | Browse known keymaps
 
-| kbd:[\ + q]
-| Opens diagnostics for LSP-enabled buffers
+| kbd:[Space + d]
+| Toggle diagnostics in the location list
 
 | kbd:[K]
 | Hover Documentation
