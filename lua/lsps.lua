@@ -6,6 +6,7 @@ pcall(vim.keymap.del, { "n", "x" }, "gra")
 
 local highlight_augroup = vim.api.nvim_create_augroup("user-lsp-highlight", { clear = true })
 local highlight_method = vim.lsp.protocol.Methods.textDocument_documentHighlight
+local inlay_hint_timers = {}
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
@@ -94,9 +95,49 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- Toggle inlay hints
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, buf) then
+      -- Hide hints while typing and show them again after vim.g.inlay_hint_delay ms
+      if vim.b[buf].inlay_hint_on == nil then
+        vim.b[buf].inlay_hint_on = vim.lsp.inlay_hint.is_enabled({ bufnr = buf })
+      end
+
       map("glh", function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = buf }), { bufnr = buf })
+        vim.b[buf].inlay_hint_on = not vim.b[buf].inlay_hint_on
+        vim.lsp.inlay_hint.enable(vim.b[buf].inlay_hint_on, { bufnr = buf })
       end, "Toggle Inlay [H]ints")
+
+      if not inlay_hint_timers[buf] then
+        local timer = vim.uv.new_timer()
+        inlay_hint_timers[buf] = timer
+        local group = vim.api.nvim_create_augroup("inlay_hint_delay_" .. buf, { clear = true })
+
+        vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
+          buf = buf,
+          group = group,
+          callback = function()
+            if not vim.b[buf].inlay_hint_on then
+              return
+            end
+            vim.lsp.inlay_hint.enable(false, { bufnr = buf })
+            timer:stop()
+            timer:start(vim.g.inlay_hint_delay or 500, 0, vim.schedule_wrap(function()
+              if vim.api.nvim_buf_is_valid(buf) and vim.b[buf].inlay_hint_on then
+                vim.lsp.inlay_hint.enable(true, { bufnr = buf })
+              end
+            end))
+          end,
+        })
+
+        vim.api.nvim_create_autocmd("BufWipeout", {
+          buf = buf,
+          group = group,
+          once = true,
+          callback = function()
+            timer:stop()
+            timer:close()
+            inlay_hint_timers[buf] = nil
+          end,
+        })
+      end
     end
   end,
 })
