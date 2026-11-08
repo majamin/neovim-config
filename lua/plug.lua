@@ -63,7 +63,7 @@ return {
     opts = {
       preset = "modern",
       options = {
-        overflow = { mode = "oneline" },
+        overflow = { mode = "wrap" },
         show_diags_only_under_cursor = true,
         -- softwrap = 0,
         -- show_related = { enabled = false },
