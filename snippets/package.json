@@ -2,9 +2,26 @@
   "name": "personal-snippets",
   "contributes": {
     "snippets": [
-      { "language": "lua", "path": "./lua.json" },
-      { "language": "asciidoc", "path": "./asciidoc.json" },
-      { "language": "tex", "path": "./latex.json" }
+      {
+        "language": "lua",
+        "path": "./lua.json"
+      },
+      {
+        "language": "asciidoc",
+        "path": "./asciidoc.json"
+      },
+      {
+        "language": "tex",
+        "path": "./latex.json"
+      },
+      {
+        "language": "typst",
+        "path": "./typst.json"
+      },
+      {
+        "language": "markdown",
+        "path": "./markdown.json"
+      }
     ]
   }
 }

@@ -1,0 +1,101 @@
+{
+  "brief": {
+    "prefix": "t_brief",
+    "body": [
+      "# ${1:Title}",
+      "",
+      "${2:One paragraph: what students make and why. It takes one class.}",
+      "",
+      "## 1. ${3:First step} (${4:10} minutes or so)",
+      "",
+      "${5}",
+      "",
+      "## Criteria",
+      "",
+      "- [ ] ${6}",
+      "",
+      "## Hand in",
+      "",
+      "- `${7:XX_name}.aseprite`",
+      "",
+      "## Finished early?",
+      "",
+      "- ${8}",
+      "$0"
+    ],
+    "description": "Assignment brief"
+  },
+  "step": {
+    "prefix": "t_step",
+    "body": [
+      "## ${1:1}. ${2:Step} (${3:15} minutes or so)",
+      "",
+      "$0"
+    ],
+    "description": "Numbered brief step"
+  },
+  "criteria": {
+    "prefix": "t_crit",
+    "body": [
+      "## Criteria",
+      "",
+      "- [ ] ${1}",
+      "- [ ] ${2}",
+      "- [ ] ${3}",
+      "$0"
+    ],
+    "description": "Criteria checklist"
+  },
+  "check": {
+    "prefix": "t_cb",
+    "body": [
+      "- [ ] $0"
+    ],
+    "description": "Checklist item"
+  },
+  "handin": {
+    "prefix": "t_hand",
+    "body": [
+      "## Hand in",
+      "",
+      "- `${1:XX_name}.aseprite`",
+      "- `${1}.${2|png,gif|}`",
+      "$0"
+    ],
+    "description": "Hand-in list"
+  },
+  "early": {
+    "prefix": "t_early",
+    "body": [
+      "## Finished early?",
+      "",
+      "- ${1}",
+      "$0"
+    ],
+    "description": "Extension tasks"
+  },
+  "menu": {
+    "prefix": "t_menu",
+    "body": [
+      "**${1:File} → ${2:Export As}**$0"
+    ],
+    "description": "Menu path in bold"
+  },
+  "table": {
+    "prefix": "t_tbl",
+    "body": [
+      "| | ${1:A} | ${2:B} | ${3:C} |",
+      "|---|---|---|---|",
+      "| **${4:Row}** | | | |",
+      "$0"
+    ],
+    "description": "Comparison table with row labels"
+  },
+  "comment": {
+    "prefix": "t_rc",
+    "body": [
+      "${1:Name} ${2:has worked steadily this term}. ${3:A specific strength}. ${4:Next term, a next step would be ...}$0"
+    ],
+    "description": "Report card comment"
+  }
+}

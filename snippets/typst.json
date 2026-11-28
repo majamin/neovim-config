@@ -1,0 +1,155 @@
+{
+  "worksheet": {
+    "prefix": "t_ws",
+    "body": [
+      "#import \"@local/worksheet:0.1.0\": *",
+      "",
+      "#show: worksheet.with(",
+      "  title: \"${1:Title}\",",
+      "  subject: \"${2|Math 9,Science 9,Game Art|}\",",
+      ")",
+      "",
+      "${3:Work through as many as you can, in order, and show your work for every question.}",
+      "",
+      "$0"
+    ],
+    "description": "Worksheet header"
+  },
+  "section": {
+    "prefix": "t_sec",
+    "body": [
+      "#section(\"${1:A. Title}\", note: \"${2:a short hint}\")",
+      "$0"
+    ],
+    "description": "Worksheet section strip"
+  },
+  "q": {
+    "prefix": "t_q",
+    "body": [
+      "#q[${1}]",
+      "$0"
+    ],
+    "description": "Numbered question"
+  },
+  "q space": {
+    "prefix": "t_qs",
+    "body": [
+      "#q(space: ${1:40pt})[",
+      "  ${2}",
+      "]",
+      "$0"
+    ],
+    "description": "Numbered question with more room"
+  },
+  "qrow": {
+    "prefix": "t_row",
+    "body": [
+      "#qrow(cols: ${1:3},",
+      "  [\\$${2}\\$],",
+      "  [\\$${3}\\$],",
+      "  [\\$${4}\\$],",
+      ")",
+      "$0"
+    ],
+    "description": "Questions side by side"
+  },
+  "think": {
+    "prefix": "t_think",
+    "body": [
+      "#think[",
+      "  ${1:An open question with more than one good answer. Explain your reasoning.}",
+      "]",
+      "$0"
+    ],
+    "description": "Open question in an orange box"
+  },
+  "lines": {
+    "prefix": "t_lines",
+    "body": [
+      "#lines(${1:4})",
+      "$0"
+    ],
+    "description": "Ruled writing lines"
+  },
+  "blank": {
+    "prefix": "t_blank",
+    "body": [
+      "#blank(width: ${1:3cm})$0"
+    ],
+    "description": "Fill-in-the-blank line"
+  },
+  "mixed": {
+    "prefix": "t_mix",
+    "body": [
+      "\\$${1} thin ${2}/${3}\\$$0"
+    ],
+    "description": "Mixed number"
+  },
+  "answers": {
+    "prefix": "t_ans",
+    "body": [
+      "#pagebreak()",
+      "",
+      "#align(center, text(weight: \"bold\", fill: primary)[Answers])",
+      "#answers(cols: ${1:4},",
+      "  [${2:answer}],",
+      ")",
+      "$0"
+    ],
+    "description": "Answer list on its own page"
+  },
+  "upside": {
+    "prefix": "t_flip",
+    "body": [
+      "#v(1fr)",
+      "#upside-down[",
+      "  #answers(cols: ${1:5},",
+      "    [${2:answer}],",
+      "  )",
+      "]"
+    ],
+    "description": "Upside-down self-check answers at the bottom of the page"
+  },
+  "finished": {
+    "prefix": "t_early",
+    "body": [
+      "#section(\"Finished?\")",
+      "${1}",
+      "$0"
+    ],
+    "description": "Extension task"
+  },
+  "letter": {
+    "prefix": "t_letter",
+    "body": [
+      "#import \"@local/letter:0.1.0\": letter, me",
+      "",
+      "#show: letter.with(",
+      "  sender: me,",
+      "  recipient: [",
+      "    ${1:Name} \\\\",
+      "    ${2:Organisation} \\\\",
+      "    ${3:Address}",
+      "  ],",
+      "  subject: ${4:none},",
+      "  salutation: [Dear ${5:Name},],",
+      ")",
+      "",
+      "$0"
+    ],
+    "description": "Letter header"
+  },
+  "reference": {
+    "prefix": "t_ref",
+    "body": [
+      "I am writing to recommend ${1:Name}, whom I taught in ${2:course} at ${3:Imagine High} from ${4:September 2026} to ${5:June 2027}.",
+      "",
+      "${6:Strength, with one specific example from class.}",
+      "",
+      "${7:A second strength, or how they work with others.}",
+      "",
+      "I recommend ${1} without reservation. Please contact me at the number or email above if you would like to discuss this further."
+    ],
+    "description": "Reference letter body"
+  }
+}
